@@ -1,843 +1,123 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cayden Simmons | Data Science & Analytics Portfolio</title>
-    <meta
-      name="description"
-      content="Employer-facing portfolio dashboard for Cayden Simmons — data science, automation pipelines, dashboards, SQL, and leadership."
-    >
-    <style>
-      :root {
-        --paper: #f5efe4;
-        --canvas: #1f2530;
-        --ink: #1f2430;
-        --muted: #5f6775;
-        --line: rgba(31, 36, 48, 0.12);
-        --warm: #c96f3d;
-        --warm-deep: #a8582b;
-        --sage: #6f8070;
-        --gold: #d6b974;
-        --panel: rgba(255, 251, 245, 0.84);
-        --panel-strong: rgba(255, 250, 243, 0.94);
-        --shadow: 0 24px 60px rgba(49, 38, 21, 0.12);
-        --radius: 8px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        color: var(--ink);
-        font-family: "Avenir Next", "Segoe UI", sans-serif;
-        background:
-          radial-gradient(circle at top left, rgba(214, 185, 116, 0.35), transparent 28%),
-          radial-gradient(circle at top right, rgba(111, 128, 112, 0.16), transparent 24%),
-          linear-gradient(180deg, #f8f3e8 0%, #efe3d1 100%);
-      }
-
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-        background-size: 34px 34px;
-        opacity: 0.42;
-      }
-
-      a {
-        color: inherit;
-      }
-
-      .shell {
-        position: relative;
-        width: min(1180px, calc(100% - 32px));
-        margin: 0 auto;
-        padding: 22px 0 44px;
-      }
-
-      .masthead {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 18px;
-        color: var(--muted);
-        font-size: 0.95rem;
-      }
-
-      .brand {
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.2rem;
-        color: var(--ink);
-      }
-
-      .contact-strip {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 10px;
-      }
-
-      .contact-strip a,
-      .hero-links a {
-        text-decoration: none;
-      }
-
-      .button-link {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px 16px;
-        border-radius: var(--radius);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.12);
-        color: inherit;
-        text-decoration: none;
-        font-weight: 700;
-      }
-
-      .chip,
-      .hero-links a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 10px 14px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.9fr);
-        gap: 18px;
-        margin-bottom: 18px;
-      }
-
-      .panel {
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--panel);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(12px);
-      }
-
-      .hero-main {
-        overflow: hidden;
-        position: relative;
-        padding: 30px;
-        background:
-          radial-gradient(circle at 88% 18%, rgba(214, 185, 116, 0.16), transparent 18%),
-          linear-gradient(135deg, rgba(31, 37, 48, 0.97), rgba(56, 64, 76, 0.9));
-        color: #fbf5ec;
-      }
-
-      .hero-main::after {
-        content: "";
-        position: absolute;
-        right: -54px;
-        top: -26px;
-        width: 250px;
-        height: 250px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(214, 185, 116, 0.18), transparent 70%);
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 18px;
-        padding: 7px 12px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        text-transform: uppercase;
-        font-size: 0.78rem;
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #9bc598;
-      }
-
-      h1,
-      h2,
-      h3,
-      p,
-      ul {
-        margin: 0;
-      }
-
-      h1,
-      h2 {
-        font-family: Georgia, "Times New Roman", serif;
-      }
-
-      h1 {
-        font-size: clamp(2.9rem, 6vw, 5.2rem);
-        line-height: 0.94;
-        max-width: 9ch;
-      }
-
-      .hero-subhead {
-        margin-top: 16px;
-        max-width: 60ch;
-        color: rgba(251, 245, 236, 0.82);
-        font-size: 1.05rem;
-        line-height: 1.65;
-      }
-
-      .hero-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 22px;
-      }
-
-      .hero-links a {
-        color: #fbf5ec;
-      }
-
-      .hero-metrics {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 26px;
-      }
-
-      .metric {
-        padding: 14px;
-        border-radius: var(--radius);
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-      }
-
-      .metric span {
-        display: block;
-      }
-
-      .metric-label {
-        margin-bottom: 8px;
-        color: rgba(251, 245, 236, 0.66);
-        font-size: 0.83rem;
-        text-transform: uppercase;
-      }
-
-      .metric-value {
-        font-size: 1.38rem;
-        font-weight: 700;
-      }
-
-      .hero-side {
-        display: grid;
-        gap: 14px;
-        padding: 24px;
-        background: var(--panel-strong);
-      }
-
-      .section-kicker {
-        display: block;
-        margin-bottom: 10px;
-        color: var(--muted);
-        font-size: 0.84rem;
-        text-transform: uppercase;
-      }
-
-      .snapshot-title {
-        font-size: 2.15rem;
-        line-height: 0.98;
-      }
-
-      .snapshot-copy {
-        color: var(--muted);
-        line-height: 1.65;
-      }
-
-      .quick-facts {
-        display: grid;
-        gap: 12px;
-      }
-
-      .fact {
-        padding: 14px;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.76);
-      }
-
-      .fact strong {
-        display: block;
-        margin-bottom: 6px;
-        font-size: 0.82rem;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .fact span {
-        font-size: 1.08rem;
-        font-weight: 700;
-      }
-
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-        gap: 18px;
-      }
-
-      .stack {
-        display: grid;
-        gap: 18px;
-      }
-
-      .section {
-        padding: 22px;
-      }
-
-      .section-head {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 16px;
-      }
-
-      .section-head h2 {
-        font-size: 1.75rem;
-      }
-
-      .section-head p {
-        max-width: 34ch;
-        color: var(--muted);
-        font-size: 0.94rem;
-        line-height: 1.5;
-      }
-
-      .feature-grid,
-      .timeline,
-      .accolade-list,
-      .tool-grid {
-        display: grid;
-        gap: 12px;
-      }
-
-      .feature-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .feature,
-      .timeline-item,
-      .accolade,
-      .tool {
-        padding: 16px;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.76);
-      }
-
-      .feature h3,
-      .timeline-item h3,
-      .accolade h3,
-      .tool h3 {
-        margin-bottom: 8px;
-        font-size: 1.08rem;
-      }
-
-      .feature p,
-      .timeline-item p,
-      .accolade p,
-      .tool p {
-        color: var(--muted);
-        line-height: 1.58;
-        font-size: 0.94rem;
-      }
-
-      .proof-list {
-        display: grid;
-        gap: 8px;
-        margin-top: 14px;
-      }
-
-      .proof {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 10px;
-        align-items: start;
-        padding: 10px 12px;
-        border-radius: var(--radius);
-        background: rgba(201, 111, 61, 0.08);
-      }
-
-      .proof strong {
-        color: var(--warm-deep);
-        font-size: 0.82rem;
-        text-transform: uppercase;
-      }
-
-      .proof span {
-        color: var(--ink);
-        font-size: 0.92rem;
-        line-height: 1.45;
-      }
-
-      .tagline {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 10px;
-        color: var(--warm-deep);
-        font-size: 0.82rem;
-        font-weight: 700;
-        text-transform: uppercase;
-      }
-
-      .timeline-item {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 16px;
-      }
-
-      .timeline-date {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 120px;
-        padding: 8px 10px;
-        border-radius: 999px;
-        background: rgba(201, 111, 61, 0.12);
-        color: var(--warm-deep);
-        font-weight: 700;
-        height: fit-content;
-      }
-
-      .timeline-item ul {
-        padding-left: 18px;
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .timeline-item li + li {
-        margin-top: 6px;
-      }
-
-      .accolade-list {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .cta {
-        padding: 24px;
-        background:
-          linear-gradient(135deg, rgba(201, 111, 61, 0.14), rgba(214, 185, 116, 0.12)),
-          rgba(255, 251, 245, 0.92);
-      }
-
-      .cta p {
-        color: var(--muted);
-        line-height: 1.6;
-      }
-
-      .cta-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 18px;
-      }
-
-      .cta-links a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px 16px;
-        border-radius: var(--radius);
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.78);
-        text-decoration: none;
-        font-weight: 700;
-      }
-
-      .footer {
-        padding: 20px 4px 0;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      @media (max-width: 980px) {
-        .hero,
-        .layout {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-metrics,
-        .feature-grid,
-        .tool-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 720px) {
-        .shell {
-          width: min(100% - 20px, 1180px);
-          padding-top: 18px;
-        }
-
-        .masthead,
-        .section-head {
-          display: grid;
-          grid-template-columns: 1fr;
-        }
-
-        .contact-strip,
-        .hero-links,
-        .cta-links {
-          justify-content: flex-start;
-        }
-
-        .hero-main,
-        .hero-side,
-        .section,
-        .cta {
-          padding: 18px;
-        }
-
-        .hero-metrics,
-        .feature-grid,
-        .tool-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .proof {
-          grid-template-columns: 1fr;
-        }
-
-        .timeline-item {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="shell">
-      <header class="masthead">
-        <div class="brand">Cayden Simmons</div>
-        <div class="contact-strip">
-          <span class="chip">Baton Rouge, Louisiana</span>
-          <a class="chip" href="mailto:caydensimmons428@gmail.com">caydensimmons428@gmail.com</a>
-          <a class="chip" href="https://www.linkedin.com/in/cayden-simmons-48b06a2a7/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="chip" href="https://github.com/csim428" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
-      </header>
-
-      <section class="hero">
-        <div class="panel hero-main">
-          <div class="eyebrow">Information Systems &amp; Analytics</div>
-          <h1>Data-minded builder with a leadership edge.</h1>
-          <p class="hero-subhead">
-            I'm an LSU Information Systems &amp; Analytics student pursuing a career in
-            data science. I like turning messy data into working systems — automation
-            pipelines, dashboards, and clean databases — and I bring the same
-            build-and-measure habit to leadership and athletics.
-          </p>
-          <div class="hero-links">
-            <a href="#projects">Featured projects</a>
-            <a href="#experience">Experience</a>
-            <a href="#academics">Academic profile</a>
-          </div>
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-label">Graduation</span>
-              <span class="metric-value">May 2027</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Pursuing</span>
-              <span class="metric-value">Data Science</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Automation Impact</span>
-              <span class="metric-value">7,340 hrs/yr</span>
-            </div>
-            <div class="metric">
-              <span class="metric-label">Certifying</span>
-              <span class="metric-value">CompTIA Network+</span>
-            </div>
-          </div>
-        </div>
-
-        <aside class="panel hero-side">
-          <div>
-            <span class="section-kicker">Professional Snapshot</span>
-            <h2 class="snapshot-title">Employer dashboard</h2>
-          </div>
-          <p class="snapshot-copy">
-            This page highlights the strongest through-line in my resume: technical
-            curiosity, measurable impact, and a habit of building data systems that
-            help people move with more clarity.
-          </p>
-          <div class="quick-facts">
-            <div class="fact">
-              <strong>Degree</strong>
-              <span>B.S. Information Systems &amp; Analytics</span>
-            </div>
-            <div class="fact">
-              <strong>Minor</strong>
-              <span>Internal Audit</span>
-            </div>
-            <div class="fact">
-              <strong>Certification</strong>
-              <span>CompTIA Network+ (in progress)</span>
-            </div>
-            <div class="fact">
-              <strong>Leadership</strong>
-              <span>President, LSU Pickleball Club</span>
-            </div>
-            <div class="fact">
-              <strong>Current Focus</strong>
-              <span>Data science, automation, and BI</span>
-            </div>
-          </div>
-          <a class="button-link" href="Cayden-Simmons-Resume.pdf" target="_blank" rel="noreferrer">Download Resume</a>
-        </aside>
-      </section>
-
-      <section class="layout">
-        <div class="stack">
-          <section class="panel section" id="projects">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Projects</span>
-                <h2>Selected work</h2>
-              </div>
-              <p>Automation, data pipelines, and analytics — most of it shipped during my BBP Sales internship.</p>
-            </div>
-            <div class="feature-grid">
-              <article class="feature">
-                <div class="tagline">Veryfi · Power Automate · SQL · Python</div>
-                <h3>OA Automation Pipeline</h3>
-                <p>Built an OCR pipeline that extracts order-acknowledgement header and line-item data into structured SQL Server records, with exception handling for messy scans.</p>
-                <div class="proof-list">
-                  <div class="proof">
-                    <strong>Outcome</strong>
-                    <span>Turned unstructured PDF acknowledgements into clean, queryable database records.</span>
-                  </div>
-                  <div class="proof">
-                    <strong>Proof</strong>
-                    <span>End-to-end flow (Veryfi OCR → Power Automate → SQL Server) with exception handling built in.</span>
-                  </div>
-                </div>
-              </article>
-              <article class="feature">
-                <div class="tagline">Power Automate · SAP</div>
-                <h3>E-Portal Invoice Automation</h3>
-                <p>Automated invoice-status email processing end-to-end so status updates flow through without manual tracking.</p>
-                <div class="proof-list">
-                  <div class="proof">
-                    <strong>Outcome</strong>
-                    <span>Eliminated roughly 596 workdays of manual invoice tracking per year.</span>
-                  </div>
-                  <div class="proof">
-                    <strong>Proof</strong>
-                    <span>Full end-to-end automation across the SAP e-portal and Power Automate.</span>
-                  </div>
-                </div>
-              </article>
-              <article class="feature">
-                <div class="tagline">Ignition Perspective · Python · REST · SQL</div>
-                <h3>Department Metrics Dashboards</h3>
-                <p>Redesigned and built department dashboards in Ignition Perspective, wiring Python, REST APIs, and SQL stored procedures to surface key metrics.</p>
-                <div class="proof-list">
-                  <div class="proof">
-                    <strong>Outcome</strong>
-                    <span>Gave teams self-serve access to the numbers behind daily decisions.</span>
-                  </div>
-                  <div class="proof">
-                    <strong>Proof</strong>
-                    <span>Live Perspective dashboards backed by stored procedures and REST endpoints.</span>
-                  </div>
-                </div>
-              </article>
-              <article class="feature">
-                <div class="tagline">RapidMiner · Machine Learning</div>
-                <h3>Movie Prediction Challenge</h3>
-                <p>Built a machine learning model to forecast IMDb ratings and box office revenue, competing on predictive accuracy.</p>
-                <div class="proof-list">
-                  <div class="proof">
-                    <strong>Outcome</strong>
-                    <span>Applied predictive modeling to a real scoring metric, not just exploratory analysis.</span>
-                  </div>
-                  <div class="proof">
-                    <strong>Proof</strong>
-                    <span>Optimized around low RMSE for a measurable performance target.</span>
-                  </div>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel section" id="experience">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Experience</span>
-                <h2>Leadership and applied work</h2>
-              </div>
-              <p>Roles where analysis, organization, and communication had visible consequences.</p>
-            </div>
-            <div class="timeline">
-              <article class="timeline-item">
-                <div>
-                  <div class="tagline">BBP Sales</div>
-                  <h3>Data Science Intern</h3>
-                  <ul>
-                    <li>Delivered three Power Automate solutions saving 7,340 hours (917 workdays) per year.</li>
-                    <li>Engineered Veryfi OCR blueprints extracting header and line-item data into SQL Server.</li>
-                    <li>Built Power Automate flows converting email attachments into parsed database records.</li>
-                    <li>Redesigned and built department dashboards in Ignition Perspective using Python, REST APIs, and SQL stored procedures.</li>
-                    <li>Queried and transformed SQL Server data to surface insights supporting business decisions.</li>
-                  </ul>
-                </div>
-                <div class="timeline-date">June 2026 to August 2026</div>
-              </article>
-              <article class="timeline-item">
-                <div>
-                  <div class="tagline">LSU Pickleball Club</div>
-                  <h3>President</h3>
-                  <ul>
-                    <li>Founded LSU's official Pickleball Club, building a structured, competitive environment.</li>
-                    <li>Led the club to a #8 national collegiate ranking.</li>
-                    <li>Manage $25,000+ in sponsored assets, including equipment inventory and court rentals.</li>
-                    <li>Analyze membership and event participation data to guide scheduling and club planning.</li>
-                    <li>Build corporate sponsor partnerships, reporting participation metrics to secure funding and equipment.</li>
-                    <li>Plan national collegiate club events, handling registration, travel, and venues.</li>
-                    <li>Serve as primary spokesperson between members and external organizations.</li>
-                  </ul>
-                </div>
-                <div class="timeline-date">March 2024 to May 2026</div>
-              </article>
-              <article class="timeline-item">
-                <div>
-                  <div class="tagline">Bocage Racquet Club</div>
-                  <h3>Junior Tennis Pro</h3>
-                  <ul>
-                    <li>Trained high-level athletes using technical performance and mental resilience metrics.</li>
-                    <li>Designed nightly clinics for varied skill levels and refined instruction with progress data.</li>
-                    <li>Maintained strong feedback loops for more than 100 members through data-informed coaching.</li>
-                    <li>Supported retention through flexible scheduling and clear, actionable performance guidance.</li>
-                  </ul>
-                </div>
-                <div class="timeline-date">September 2023 to Present</div>
-              </article>
-            </div>
-          </section>
-        </div>
-
-        <aside class="stack">
-          <section class="panel section" id="academics">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Academics</span>
-                <h2>Education profile</h2>
-              </div>
-              <p>Academic grounding with technical coursework and leadership development around analytics, audit, and risk.</p>
-            </div>
-            <div class="accolade-list">
-              <article class="accolade">
-                <h3>Louisiana State University</h3>
-                <p>Bachelor of Information Systems &amp; Analytics (Analytics concentration), expected May 2027, with a minor in Internal Audit.</p>
-              </article>
-              <article class="accolade">
-                <h3>Professional Development</h3>
-                <p>Currently sitting for the CompTIA Network+ certification. CIA&amp;CRM alum, AITP member, IIA member, and Cru Campus Ministry student leader.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel section">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Accomplishments</span>
-                <h2>Recognition and reach</h2>
-              </div>
-              <p>Signals of initiative, credibility, and follow-through beyond the classroom.</p>
-            </div>
-            <div class="accolade-list">
-              <article class="accolade">
-                <h3>#8 National Collegiate Ranking</h3>
-                <p>Led the LSU Pickleball Club to a #8 national collegiate ranking from a standing start.</p>
-              </article>
-              <article class="accolade">
-                <h3>Pickleheads Student Ambassador</h3>
-                <p>Selected to represent a leading digital platform for pickleball, with a focus on community growth and tech-driven outreach.</p>
-              </article>
-              <article class="accolade">
-                <h3>Sponsored Athlete</h3>
-                <p>Maintained multi-year equipment partnerships with Six Zero, Parrot Paddles, Diadem Sports, and Stacks Pickleball.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel section">
-            <div class="section-head">
-              <div>
-                <span class="section-kicker">Toolkit</span>
-                <h2>Technical stack</h2>
-              </div>
-              <p>Core tools I use to build, analyze, and communicate.</p>
-            </div>
-            <div class="tool-grid">
-              <article class="tool">
-                <h3>Languages</h3>
-                <p>Python, Jython, and SQL / Microsoft SQL Server (T-SQL).</p>
-              </article>
-              <article class="tool">
-                <h3>Automation &amp; OCR</h3>
-                <p>Power Automate, Veryfi (AI-powered OCR), and Postman / REST APIs.</p>
-              </article>
-              <article class="tool">
-                <h3>BI &amp; Data</h3>
-                <p>Ignition Perspective (SCADA), Microsoft Excel, and data analysis.</p>
-              </article>
-              <article class="tool">
-                <h3>Development</h3>
-                <p>Git and VS Code for version control, site updates, and repeatable workflows.</p>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel cta">
-            <span class="section-kicker">Connect</span>
-            <h2>Ready for data science internships and early-career roles</h2>
-            <p>
-              I'm especially interested in roles where data science and analytics support
-              smarter operations, stronger decision-making, and clearer communication across
-              a team. Currently sitting for CompTIA Network+ to round out my systems foundation.
-            </p>
-            <div class="cta-links">
-              <a href="Cayden-Simmons-Resume.pdf" target="_blank" rel="noreferrer">Resume PDF</a>
-              <a href="mailto:caydensimmons428@gmail.com">Email</a>
-              <a href="tel:+13184555854">Call</a>
-              <a href="https://www.linkedin.com/in/cayden-simmons-48b06a2a7/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <a href="https://github.com/csim428" target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </section>
-        </aside>
-      </section>
-
-      <div class="footer">
-        Crafted as a public-facing portfolio dashboard for employers and collaborators.
-      </div>
-    </main>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Turbo Shop store (mockup)</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#a81713}a:hover{color:#1b1d1f}
+.b:hover{filter:brightness(1.18)}.t:hover{text-decoration:underline!important}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1c6dd0;outline-offset:3px}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #ffffff; color: #1b1d1f; font-family: Barlow, Arial, sans-serif; font-size: 17px; line-height: 1.5">
+<div style="background: #1b1d1f; color: #ffffff; font-size: 15px"><p style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 8px; padding-bottom: 8px">Mockup only. Products, prices, core deposits and stock are samples. Photos are stand-ins, not the actual parts. Nothing here can be bought.</p></div>
+<header style="border-bottom: 1px solid #cfd2d4"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<button onClick="{{goHome}}" style="padding: 0; border: 0; min-height: 44px; background: transparent; cursor: pointer"><img src="images/logo.png" alt="The Turbo Shop, Inc. home" style="display: block; width: 220px; height: 76px"></button>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: -14px">
+<button class="t" onClick="{{goShop}}" style="min-height: 44px; padding: 0 14px; border: 0; background: transparent; font: 600 17px Barlow, Arial, sans-serif; color: #1b1d1f; cursor: pointer">Shop parts</button>
+<button class="b" onClick="{{goCart}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; min-height: 44px; padding: 0 18px; background: #1b1d1f; color: #ffffff">Cart ({{count}})</button>
+</nav></div></header>
+<main style="flex-grow: 1">
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<section style="background: #c4211c; color: #ffffff; overflow: hidden"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: clamp(42px, 6vw, 68px)">Turbochargers and diesel fuel injection</h1>
+<p style="margin: 0; font-size: 19px; max-width: 460px">For pickups, tractors and big rigs. We ship across the US, or you can pick up near Shreveport.</p>
+<div style="background: #ffffff; color: #1b1d1f; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 480px; box-sizing: border-box">
+<label for="eng-home" style="font-weight: 600">What engine do you have?</label>
+<select id="eng-home" value="{{engine}}" onChange="{{setEngine}}" style="width: 100%; height: 48px; padding: 0 12px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font: 500 16px Barlow, Arial, sans-serif; box-sizing: border-box"><option value="all">All engines</option><optgroup label="Pickups"><option value="v-truck">All pickup engines</option><option value="p73">Ford 7.3 Power Stroke, 1999.5–2003</option><option value="p60">Ford 6.0 Power Stroke, 2003–2007</option><option value="c59">Ram 5.9 Cummins, 2004.5–2007</option><option value="c67">Ram 6.7 Cummins, 2007.5–2012</option><option value="lb7">Chevy/GMC 6.6 Duramax LB7, 2001–2004</option><option value="lbz">Chevy/GMC 6.6 Duramax LBZ/LMM, 2006–2010</option></optgroup><optgroup label="Tractors"><option value="v-farm">All tractor engines</option><option value="jd">John Deere 4.5 and 6.8 PowerTech</option><option value="ci">Case IH with 8.3 Cummins</option></optgroup><optgroup label="Big rigs"><option value="v-rig">All big rig engines</option><option value="d60">Detroit Series 60</option><option value="isx">Cummins ISX15</option><option value="c15">Cat C15</option></optgroup></select>
+<button class="b" onClick="{{goFound}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #1b1d1f; color: #ffffff">Show parts that fit</button>
+</div></div>
+<div style="flex: 1 1 420px; min-width: 0"><img src="images/turbo.jpg" alt="A turbocharger on a red tool cart" style="display: block; width: 100%; height: clamp(280px, 38vw, 480px); object-fit: cover; border-radius: 6px"></div>
+</div></section>
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 24px"><h2 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 36px; margin-bottom: 20px">Shop by vehicle</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px"><sc-for list="{{vehicles}}" as="c" hint-placeholder-count="3">
+<button class="b" onClick="{{c.pick}}" style="display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: #e8eaeb; color: #1b1d1f; text-align: left; font: 600 22px Barlow, Arial, sans-serif; cursor: pointer"><img src="{{c.photo}}" alt="" style="display: block; width: 100%; height: 220px; object-fit: cover"><span style="padding: 14px 18px">{{c.name}}</span></button>
+</sc-for></div></section>
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 24px; padding-bottom: 24px"><h2 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 36px; margin-bottom: 20px">Shop by part</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px"><sc-for list="{{tiles}}" as="c" hint-placeholder-count="4">
+<button class="b" onClick="{{c.pick}}" style="display: flex; align-items: center; gap: 14px; padding: 14px; border: 0; border-radius: 6px; background: #e8eaeb; color: #1b1d1f; text-align: left; font: 600 19px Barlow, Arial, sans-serif; cursor: pointer"><img src="{{c.photo}}" alt="" style="width: 96px; height: 72px; flex: none; object-fit: cover; border-radius: 4px; background: #ffffff"><span>{{c.name}}</span></button>
+</sc-for></div></section>
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 24px; padding-bottom: 56px"><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px"><h2 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 36px">Popular parts</h2><button onClick="{{goShop}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: 600 17px Barlow, Arial, sans-serif; color: #a81713; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left">See all parts</button></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px"><sc-for list="{{featured}}" as="p" hint-placeholder-count="4"><article style="display: flex; flex-direction: column; border: 1px solid #cfd2d4; border-radius: 6px; overflow: hidden; background: #ffffff">
+<div style="position: relative; background: #ffffff; border-bottom: 1px solid #cfd2d4"><span style="position: absolute; top: 12px; left: 12px; padding: 3px 10px; border: 1px solid #1b1d1f; border-radius: 4px; background: {{p.tagBg}}; color: {{p.tagFg}}; font-size: 15px; font-weight: 600">{{p.cond}}</span><sc-if value="{{p.photo}}" hint-placeholder-val="{{ true }}"><img src="{{p.photo}}" alt="{{p.alt}}" style="display: block; width: 100%; height: 200px; object-fit: {{p.objFit}}"></sc-if><sc-if value="{{p.noPhoto}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; display: flex; align-items: center; justify-content: center; background: #e8eaeb; color: #4d5256; font-size: 15px">Photo to come</div></sc-if></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600"><button class="t" onClick="{{p.open}}" style="padding: 0; border: 0; background: transparent; font: inherit; color: #1b1d1f; text-align: left; cursor: pointer">{{p.name}}</button></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #4d5256">{{p.fit}}</p>
+<p style="margin: 0; font-size: 15px; color: #4d5256">{{p.stock}}</p>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><div style="font-size: 24px; font-weight: 700">{{p.priceT}}</div><div style="font-size: 15px; color: #4d5256">{{p.coreT}}</div></div>
+<button class="b" onClick="{{p.add}}" disabled="{{p.out}}" aria-label="{{p.addT}}: {{p.name}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; padding: 0 18px; background: {{p.addBg}}; color: #ffffff">{{p.addT}}</button>
+</div></div></article></sc-for></div></section>
+<section style="background: #1b1d1f; color: #ffffff"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="flex: 1 1 380px; min-width: 0"><h2 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 40px; margin-bottom: 10px">Not sure which part fits?</h2><p style="margin: 0; max-width: 560px">Call the shop before you order. Have your engine, year and old part number ready if you can read it.</p></div>
+<a class="b" href="tel:+13189297141" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #c4211c; color: #ffffff; text-decoration: none">Call (318) 929-7141</a></div></section>
+</sc-if>
+<sc-if value="{{isShop}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 40px; padding-bottom: 64px"><h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 48px; margin-bottom: 20px">Shop parts</h1>
+<div role="group" aria-label="Part type" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px"><sc-for list="{{cats}}" as="c" hint-placeholder-count="5"><button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #1b1d1f; border-radius: 4px; background: {{c.bg}}; color: {{c.fg}}; font: 600 16px Barlow, Arial, sans-serif; cursor: pointer">{{c.name}}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; padding: 20px; background: #e8eaeb; border-radius: 6px; margin-bottom: 20px">
+<div><label for="eng-shop" style="font-weight: 600; font-size: 16px">Engine</label><select id="eng-shop" value="{{engine}}" onChange="{{setEngine}}" style="width: 100%; height: 48px; padding: 0 12px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font: 500 16px Barlow, Arial, sans-serif; box-sizing: border-box"><option value="all">All engines</option><optgroup label="Pickups"><option value="v-truck">All pickup engines</option><option value="p73">Ford 7.3 Power Stroke, 1999.5–2003</option><option value="p60">Ford 6.0 Power Stroke, 2003–2007</option><option value="c59">Ram 5.9 Cummins, 2004.5–2007</option><option value="c67">Ram 6.7 Cummins, 2007.5–2012</option><option value="lb7">Chevy/GMC 6.6 Duramax LB7, 2001–2004</option><option value="lbz">Chevy/GMC 6.6 Duramax LBZ/LMM, 2006–2010</option></optgroup><optgroup label="Tractors"><option value="v-farm">All tractor engines</option><option value="jd">John Deere 4.5 and 6.8 PowerTech</option><option value="ci">Case IH with 8.3 Cummins</option></optgroup><optgroup label="Big rigs"><option value="v-rig">All big rig engines</option><option value="d60">Detroit Series 60</option><option value="isx">Cummins ISX15</option><option value="c15">Cat C15</option></optgroup></select></div>
+<div><label for="cond" style="font-weight: 600; font-size: 16px">Condition</label><select id="cond" value="{{cond}}" onChange="{{setCond}}" style="width: 100%; height: 48px; padding: 0 12px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font: 500 16px Barlow, Arial, sans-serif; box-sizing: border-box"><option value="all">New and rebuilt</option><option value="New">New only</option><option value="Rebuilt">Rebuilt only</option></select></div>
+<div><label for="find" style="font-weight: 600; font-size: 16px">Search</label><input id="find" type="search" value="{{q}}" onInput="{{setQ}}" onChange="{{setQ}}" placeholder="Try injector" style="width: 100%; height: 48px; padding: 0 12px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font: 500 16px Barlow, Arial, sans-serif; box-sizing: border-box"></div>
+<div><label for="sort" style="font-weight: 600; font-size: 16px">Sort by</label><select id="sort" value="{{sort}}" onChange="{{setSort}}" style="width: 100%; height: 48px; padding: 0 12px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font: 500 16px Barlow, Arial, sans-serif; box-sizing: border-box"><option value="pop">Popular first</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></div></div>
+<p aria-live="polite" style="margin: 0 0 16px; font-weight: 600">{{found}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 20px"><sc-for list="{{list}}" as="p" hint-placeholder-count="8"><article style="display: flex; flex-direction: column; border: 1px solid #cfd2d4; border-radius: 6px; overflow: hidden; background: #ffffff">
+<div style="position: relative; background: #ffffff; border-bottom: 1px solid #cfd2d4"><span style="position: absolute; top: 12px; left: 12px; padding: 3px 10px; border: 1px solid #1b1d1f; border-radius: 4px; background: {{p.tagBg}}; color: {{p.tagFg}}; font-size: 15px; font-weight: 600">{{p.cond}}</span><sc-if value="{{p.photo}}" hint-placeholder-val="{{ true }}"><img src="{{p.photo}}" alt="{{p.alt}}" style="display: block; width: 100%; height: 200px; object-fit: {{p.objFit}}"></sc-if><sc-if value="{{p.noPhoto}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; display: flex; align-items: center; justify-content: center; background: #e8eaeb; color: #4d5256; font-size: 15px">Photo to come</div></sc-if></div>
+<div style="padding: 18px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600"><button class="t" onClick="{{p.open}}" style="padding: 0; border: 0; background: transparent; font: inherit; color: #1b1d1f; text-align: left; cursor: pointer">{{p.name}}</button></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #4d5256">{{p.fit}}</p>
+<p style="margin: 0; font-size: 15px; color: #4d5256">{{p.stock}}</p>
+<div style="margin-top: auto; padding-top: 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px"><div style="font-size: 24px; font-weight: 700">{{p.priceT}}</div><div style="font-size: 15px; color: #4d5256">{{p.coreT}}</div></div>
+<button class="b" onClick="{{p.add}}" disabled="{{p.out}}" aria-label="{{p.addT}}: {{p.name}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; padding: 0 18px; background: {{p.addBg}}; color: #ffffff">{{p.addT}}</button>
+</div></div></article></sc-for></div>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px"><p style="margin: 0">Nothing matches. Clear the filters, or call (318) 929-7141 and ask.</p><button class="b" onClick="{{clear}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #1b1d1f; color: #ffffff">Clear filters</button></div></sc-if>
+</section></sc-if>
+<sc-if value="{{isItem}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 24px; padding-bottom: 64px"><button onClick="{{goShop}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: 600 17px Barlow, Arial, sans-serif; color: #a81713; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left; margin-bottom: 16px">Back to parts</button>
+<div style="display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 400px; min-width: 0"><div style="border: 1px solid #cfd2d4; border-radius: 6px; overflow: hidden"><sc-if value="{{item.photo}}" hint-placeholder-val="{{ true }}"><img src="{{item.photo}}" alt="{{item.alt}}" style="display: block; width: 100%; height: clamp(260px, 36vw, 440px); object-fit: {{item.objFit}}"></sc-if><sc-if value="{{item.noPhoto}}" hint-placeholder-val="{{ false }}"><div style="height: clamp(260px, 36vw, 440px); display: flex; align-items: center; justify-content: center; background: #e8eaeb; color: #4d5256; font-size: 15px">Photo to come</div></sc-if></div><p style="margin: 10px 0 0; font-size: 15px; color: #4d5256">Stand-in photo. It is not the actual part.</p></div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px"><h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 44px">{{item.name}}</h1>
+<div><span style="font-size: 34px; font-weight: 700">{{item.priceT}}</span><div style="color: #4d5256">{{item.coreT}}</div></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 16px; padding: 16px 0; border-top: 1px solid #cfd2d4; border-bottom: 1px solid #cfd2d4"><dt style="font-weight: 600">Fits</dt><dd style="margin: 0">{{item.fit}}</dd><dt style="font-weight: 600">Condition</dt><dd style="margin: 0">{{item.cond}}</dd><dt style="font-weight: 600">Stock</dt><dd style="margin: 0">{{item.stock}}</dd><dt style="font-weight: 600">Part number</dt><dd style="margin: 0">To be added</dd></dl>
+<button class="b" onClick="{{item.add}}" disabled="{{item.out}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #c4211c; color: #ffffff; min-height: 54px; font-size: 19px">{{item.addT}}</button>
+<sc-if value="{{item.core}}" hint-placeholder-val="{{ true }}"><div style="background: #e8eaeb; border-radius: 6px; padding: 18px"><h2 style="margin: 0 0 4px; font-size: 18px">What is the core deposit?</h2><p style="margin: 0; font-size: 16px">Your old part can be rebuilt, so it has value. You pay a deposit now and get it back once you return the old part.</p></div></sc-if>
+<p style="margin: 0">Not sure it fits? Call <a href="tel:+13189297141">(318) 929-7141</a> before you order.</p></div></div></section></sc-if>
+<sc-if value="{{isCart}}" hint-placeholder-val="{{ false }}">
+<section style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 40px; padding-bottom: 64px"><h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 48px; margin-bottom: 20px">Your cart</h1>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 16px">Your cart is empty.</p><button class="b" onClick="{{goShop}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #1b1d1f; color: #ffffff">Shop parts</button></sc-if>
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px">
+<div style="flex: 2 1 480px; min-width: 0"><sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 0; border-top: 1px solid #cfd2d4">
+<div style="width: 96px; flex: none; border-radius: 4px; overflow: hidden; border: 1px solid #cfd2d4"><sc-if value="{{l.photo}}" hint-placeholder-val="{{ true }}"><img src="{{l.photo}}" alt="{{l.alt}}" style="display: block; width: 100%; height: 72px; object-fit: {{l.objFit}}"></sc-if><sc-if value="{{l.noPhoto}}" hint-placeholder-val="{{ false }}"><div style="height: 72px; display: flex; align-items: center; justify-content: center; background: #e8eaeb; color: #4d5256; font-size: 15px">Photo to come</div></sc-if></div>
+<div style="flex: 1 1 200px; min-width: 0"><div style="font-weight: 600">{{l.name}}</div><div style="font-size: 15px; color: #4d5256">{{l.priceT}} each. {{l.coreT}}</div><button onClick="{{l.remove}}" aria-label="Remove {{l.name}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; font: 600 17px Barlow, Arial, sans-serif; color: #a81713; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left; font-size: 15px">Remove</button></div>
+<div style="display: flex; align-items: center; gap: 4px"><button onClick="{{l.less}}" aria-label="One fewer {{l.name}}" style="width: 44px; height: 44px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font-size: 20px; cursor: pointer">−</button><span style="width: 36px; text-align: center; font-weight: 600">{{l.n}}</span><button onClick="{{l.add}}" aria-label="One more {{l.name}}" style="width: 44px; height: 44px; border: 1px solid #85898d; border-radius: 4px; background: #ffffff; color: #1b1d1f; font-size: 20px; cursor: pointer">+</button></div>
+<div style="width: 100px; text-align: right; font-weight: 700">{{l.sum}}</div></div></sc-for></div>
+<div style="flex: 1 1 300px; min-width: 0; background: #e8eaeb; border-radius: 6px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px"><h2 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: 30px">Order total</h2>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column"><legend style="padding: 0; font-weight: 600">How do you want it?</legend>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer"><input id="get-ship" type="radio" name="get" checked="{{ship}}" onChange="{{setShip}}" style="width: 20px; height: 20px; margin: 0; accent-color: #c4211c">Ship it to me, anywhere in the US</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer"><input id="get-pickup" type="radio" name="get" checked="{{pickup}}" onChange="{{setPickup}}" style="width: 20px; height: 20px; margin: 0; accent-color: #c4211c">Pick it up in Blanchard, near Shreveport</label>
+<sc-if value="{{pickup}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding-left: 30px; font-size: 15px; color: #4d5256">Street address to be added.</p></sc-if></fieldset>
+<div style="display: flex; justify-content: space-between; gap: 12px"><span>Parts</span><span>{{sub}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px"><span>Refundable core deposits</span><span>{{cores}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px"><span>Shipping</span><span>{{shipT}}</span></div><div style="display: flex; justify-content: space-between; gap: 12px"><span>Tax</span><span>At checkout</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 22px; font-weight: 700; border-top: 1px solid #85898d; padding-top: 12px"><span>Total so far</span><span>{{total}}</span></div>
+<button class="b" onClick="{{checkout}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; background: #c4211c; color: #ffffff">Check out</button>
+<p style="margin: 0; font-size: 15px; color: #4d5256">Shipping is the actual cost, based on weight and distance. All orders are paid online, including pickup.</p>
+<sc-if value="{{stopped}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-weight: 600">The mockup stops here. On the real site, secure checkout opens next.</p></sc-if></div></div></sc-if>
+</section></sc-if>
+</main>
+<div role="status" style="background: #e8eaeb"><sc-if value="{{added}}" hint-placeholder-val="{{ false }}"><div style="position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; max-width: 520px; margin: 0 auto; box-sizing: border-box; background: #1b1d1f; color: #ffffff; border-radius: 6px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px"><span>Added to your cart.</span><button class="b" onClick="{{goCart}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; min-height: 44px; background: #ffffff; color: #1b1d1f">View cart</button></div></sc-if></div>
+<footer style="background: #ffffff; border-top: 1px solid #cfd2d4"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 32px; padding-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px"><img src="images/logo-footer.png" alt="The Turbo Shop, Inc. Shreveport, LA 318-929-7141" style="display: block; width: 300px; height: 114px"><div><div style="font-weight: 600">Pickup</div><div>Blanchard, near Shreveport, Louisiana</div><div>Street address to be added</div></div><div style="display: flex; flex-direction: column; gap: 4px"><a href="tel:+13189297141">(318) 929-7141</a><a href="mailto:theturboshopinc@bellsouth.net">theturboshopinc@bellsouth.net</a><a href="https://www.facebook.com/turbochargersanddieselinjection/">Facebook</a></div></div><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-bottom: 32px"><details style="font-size: 15px"><summary style="min-height: 44px; cursor: pointer; font-weight: 600">Stand-in photo credits</summary><p style="margin: 0 0 8px">From Wikimedia Commons. Photos are cropped, and the number labels were removed from the gasket photo.</p><ul style="margin: 0; padding-left: 20px; overflow-wrap: anywhere"><li><a href="https://commons.wikimedia.org/wiki/File:Turbo_Mini_GT_%28cropped%29.jpg">Turbo Mini GT (cropped)</a> by Micool K, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Turbocharger_assembly.jpg">Turbocharger assembly</a> by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bosch_common_rail_injector_%28cropped%29.JPG">Bosch common rail injector (cropped)</a> by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Unit_injector_late_prod.jpg">Unit injector late prod</a> by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Dist_pump_EDC.JPG">Dist pump EDC</a> by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Inline_EDC_pump.JPG">Inline EDC pump</a> by Panoha, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:VDO_Siemens_Common-Rail_Hochdruckpumpe.jpg">VDO Siemens Common-Rail Hochdruckpumpe</a> by Stahlkocher, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Gaskets.jpg">Gaskets</a> by Sonett72, Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:24_Ford_F-250_Super_Duty_XLT.jpg">24 Ford F-250 Super Duty XLT</a> by HJUdall, <a href="https://creativecommons.org/publicdomain/zero/1.0">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:John_Deere_6120M_Tractor_-_geograph.org.uk_-_7614699.jpg">John Deere 6120M Tractor - geograph.org.uk - 7614699</a> by Oscar Taylor, <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Kenworth_W900L_truck_MD1.jpg">Kenworth W900L truck MD1</a> by Acroterion, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li></ul></details></div></footer>
+</div>
+</template>
+<div id="app"></div>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
 </html>

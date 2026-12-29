@@ -1,0 +1,73 @@
+// Sample catalog. Replace with the shop's real list.
+// id, type, engine, name, fits, condition, price, core deposit, stock
+const ITEMS = [
+['t60','turbo','p60','Garrett GT3782VA turbocharger','Ford 6.0 Power Stroke, 2003–2007','Rebuilt',895,250,3],
+['j59','inj','c59','Fuel injector set of 6','Ram 5.9 Cummins, 2004.5–2007','Rebuilt',1650,600,2],
+['t67','turbo','c67','Holset HE351VE turbocharger','Ram 6.7 Cummins, 2007.5–2012','Rebuilt',1595,500,2],
+['k60','kit','p60','Turbo install gasket kit','Ford 6.0 Power Stroke, 2003–2007','New',45,0,12],
+['t73','turbo','p73','Garrett GTP38 turbocharger','Ford 7.3 Power Stroke, 1999.5–2003','Rebuilt',750,200,4],
+['t59','turbo','c59','Holset HE351CW turbocharger','Ram 5.9 Cummins, 2004.5–2007','New',1150,0,1],
+['tlb','turbo','lbz','Garrett GT3788VA turbocharger','Chevy/GMC 6.6 Duramax LBZ/LMM, 2006–2010','Rebuilt',1395,400,0],
+['j73','inj','p73','Fuel injector, single','Ford 7.3 Power Stroke, 1999.5–2003','Rebuilt',195,75,16],
+['j60','inj','p60','Fuel injector, single','Ford 6.0 Power Stroke, 2003–2007','Rebuilt',225,100,16],
+['jlb','inj','lb7','Fuel injector set of 8','Chevy/GMC 6.6 Duramax LB7, 2001–2004','Rebuilt',2150,800,1],
+['j67','inj','c67','Fuel injector, single','Ram 6.7 Cummins, 2007.5–2012','New',425,0,6],
+['p59','pump','c59','Bosch CP3 injection pump','Ram 5.9 Cummins, 2004.5–2007','Rebuilt',795,250,2],
+['plb','pump','lbz','Bosch CP3 injection pump','Chevy/GMC 6.6 Duramax LBZ/LMM, 2006–2010','Rebuilt',845,250,1],
+['a67','act','c67','Electronic turbo actuator','Ram 6.7 Cummins, 2007.5–2012','New',495,0,3],
+['a60','act','p60','Turbo vane control solenoid','Ford 6.0 Power Stroke, 2003–2007','New',110,0,8],
+['o60','kit','p60','Injector seal kit','Ford 6.0 Power Stroke, 2003–2007','New',35,0,20],
+['td60','turbo','d60','Detroit Series 60 turbocharger','Big rigs with Detroit Series 60','Rebuilt',1295,350,2],
+['tisx','turbo','isx','Cummins ISX15 turbocharger','Big rigs with Cummins ISX15','Rebuilt',2495,900,1],
+['tc15','turbo','c15','Cat C15 turbocharger','Big rigs with Cat C15','New',1850,0,2],
+['jd60','inj','d60','Detroit Series 60 injector, single','Big rigs with Detroit Series 60','Rebuilt',375,150,6],
+['kc15','kit','c15','Cat C15 turbo gasket kit','Big rigs with Cat C15','New',85,0,9],
+['tjd','turbo','jd','John Deere PowerTech turbocharger','John Deere 6.8 PowerTech tractors','Rebuilt',795,200,3],
+['jjd','inj','jd','John Deere injector, single','John Deere 4.5 and 6.8 PowerTech tractors','New',165,0,12],
+['pjd','pump','jd','John Deere injection pump','John Deere 6.8 PowerTech tractors','Rebuilt',1450,500,1],
+['tci','turbo','ci','Case IH turbocharger','Case IH tractors with 8.3 Cummins','New',895,0,2]
+].map(([id,type,eng,name,fit,cond,price,core,n]) => ({id,type,eng,name,fit,cond,price,core,n}));
+const CATS = [['all','All parts'],['turbo','Turbochargers'],['inj','Fuel injectors'],['pump','Injection pumps'],['small','Kits and actuators']];
+const VEH = { jd: 'v-farm', ci: 'v-farm', d60: 'v-rig', isx: 'v-rig', c15: 'v-rig' };
+const FEATURED = ['t60', 'jd60', 'pjd', 'j59'];
+// Stand-in photos from Wikimedia Commons. Replace with the shop's own photos.
+const PHOTO = { turbo: 'images/turbo.jpg', turbo2: 'images/turbo2.jpg', inj: 'images/inj.jpg', inj2: 'images/inj2.jpg', pump: 'images/pump.jpg', pump2: 'images/pump2.jpg', pump3: 'images/pump3.jpg', kit: 'images/kit.jpg', truck: 'images/truck.jpg', farm: 'images/farm.jpg', rig: 'images/rig.jpg' };
+const keyOf = (p) => p.type === 'turbo' ? (VEH[p.eng] ? 'turbo2' : 'turbo') : p.type === 'inj' ? (p.eng === 'd60' ? 'inj2' : 'inj') : p.type === 'pump' ? (VEH[p.eng] ? 'pump2' : 'pump3') : p.type;
+const photoOf = (p) => PHOTO[keyOf(p)];
+const usd = (n) => '$' + n.toLocaleString('en-US');
+const inCat = (p, c) => c === 'all' || p.type === c || (c === 'small' && (p.type === 'kit' || p.type === 'act'));
+class Component extends DCLogic {
+state = { screen: 'home', cat: 'all', engine: 'all', cond: 'all', q: '', sort: 'pop', id: 't60', cart: {}, added: false, stopped: false, ship: true };
+go(screen, more) { clearTimeout(this.timer); this.setState({ screen, added: false, stopped: false, ...more }); window.scrollTo(0, 0); }
+qty(id, d) { this.setState((s) => { const cart = { ...s.cart }; const n = Math.min((cart[id] || 0) + d, ITEMS.find((p) => p.id === id).n); if (n > 0) cart[id] = n; else delete cart[id]; return { cart, stopped: false }; }); }
+add(id) { this.qty(id, 1); if (this.state.screen === 'cart') return; clearTimeout(this.timer); this.setState({ added: true }); this.timer = setTimeout(() => this.setState({ added: false }), 5000); }
+componentWillUnmount() { clearTimeout(this.timer); }
+renderVals() {
+const s = this.state;
+const show = (p) => ({ ...p, photo: photoOf(p), noPhoto: !photoOf(p), alt: 'Stand-in photo for ' + p.name, objFit: /turbo|inj2/.test(keyOf(p)) ? 'cover' : 'contain', priceT: usd(p.price), coreT: p.core ? '+ ' + usd(p.core) + ' core deposit' : 'No core deposit', stock: p.n ? p.n + ' in stock' : 'Out of stock', tagBg: p.cond === 'New' ? '#1b1d1f' : '#ffffff', tagFg: p.cond === 'New' ? '#ffffff' : '#1b1d1f', out: !p.n, addT: p.n ? 'Add to cart' : 'Sold out', addBg: p.n ? '#1b1d1f' : '#696e72', open: () => this.go('item', { id: p.id }), add: () => this.add(p.id) });
+const q = s.q.trim().toLowerCase();
+const list = ITEMS.filter((p) => inCat(p, s.cat) && (s.engine === 'all' || p.eng === s.engine || (VEH[p.eng] || 'v-truck') === s.engine) && (s.cond === 'all' || p.cond === s.cond) && (p.name + ' ' + p.fit + ' ' + p.cond).toLowerCase().includes(q));
+if (s.sort !== 'pop') list.sort((a, b) => s.sort === 'low' ? a.price - b.price : b.price - a.price);
+const inCart = ITEMS.filter((p) => s.cart[p.id]);
+const sum = (k) => inCart.reduce((t, p) => t + p[k] * s.cart[p.id], 0);
+const cats = CATS.map(([id, name]) => ({ name, on: s.cat === id, bg: s.cat === id ? '#1b1d1f' : '#ffffff', fg: s.cat === id ? '#ffffff' : '#1b1d1f', photo: PHOTO[id === 'small' ? 'kit' : id], pick: () => s.screen === 'shop' ? this.setState({ cat: id }) : this.go('shop', { cat: id, engine: 'all', cond: 'all', q: '' }) }));
+return {
+isHome: s.screen === 'home', isShop: s.screen === 'shop', isItem: s.screen === 'item', isCart: s.screen === 'cart',
+goHome: () => this.go('home'), goShop: () => this.go('shop'), goCart: () => this.go('cart'),
+goFound: () => this.go('shop', { cat: 'all', cond: 'all', q: '' }),
+engine: s.engine, cond: s.cond, setCond: (e) => this.setState({ cond: e.target.value }), q: s.q, sort: s.sort,
+setEngine: (e) => this.setState({ engine: e.target.value }), setQ: (e) => this.setState({ q: e.target.value }), setSort: (e) => this.setState({ sort: e.target.value }),
+clear: () => this.setState({ cat: 'all', engine: 'all', cond: 'all', q: '' }),
+cats, tiles: cats.slice(1), featured: FEATURED.map((id) => show(ITEMS.find((p) => p.id === id))),
+vehicles: [['v-truck', 'Pickups'], ['v-farm', 'Tractors'], ['v-rig', 'Big rigs']].map(([id, name]) => ({ name, photo: PHOTO[id.slice(2)], pick: () => this.go('shop', { cat: 'all', cond: 'all', q: '', engine: id }) })), list: list.map(show), none: !list.length, found: list.length + (list.length === 1 ? ' part' : ' parts'),
+item: show(ITEMS.find((p) => p.id === s.id)),
+lines: inCart.map((p) => ({ ...show(p), n: s.cart[p.id], sum: usd(p.price * s.cart[p.id]), less: () => this.qty(p.id, -1), remove: () => this.qty(p.id, -s.cart[p.id]) })),
+empty: !inCart.length, hasItems: inCart.length > 0, count: inCart.reduce((t, p) => t + s.cart[p.id], 0),
+sub: usd(sum('price')), cores: usd(sum('core')), total: usd(sum('price') + sum('core')),
+ship: s.ship, pickup: !s.ship, shipT: s.ship ? 'At checkout' : 'None', setShip: () => this.setState({ ship: true }), setPickup: () => this.setState({ ship: false }),
+added: s.added, stopped: s.stopped, checkout: () => this.setState({ stopped: true })
+};
+}
+}
+
+mountDC(Component);
