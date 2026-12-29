@@ -18,8 +18,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <template id="tpl">
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #ffffff; color: #1b1d1f; font-family: Barlow, Arial, sans-serif; font-size: 17px; line-height: 1.5">
 <div style="background: #1b1d1f; color: #ffffff; font-size: 15px"><p style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 8px; padding-bottom: 8px">Mockup only. Products, prices, core deposits and stock are samples. Photos are stand-ins, not the actual parts. Nothing here can be bought.</p></div>
-<header style="border-bottom: 1px solid #cfd2d4"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
-<button onClick="{{goHome}}" style="padding: 0; border: 0; min-height: 44px; background: transparent; cursor: pointer"><img src="images/logo.png" alt="The Turbo Shop, Inc. home" style="display: block; width: 220px; height: 76px"></button>
+<header style="border-bottom: 1px solid #cfd2d4"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px">
+<button onClick="{{goHome}}" style="padding: 0; border: 0; min-height: 44px; background: transparent; cursor: pointer"><img src="images/logo.png" alt="The Turbo Shop, Inc. home" style="display: block; width: 360px; max-width: 100%; height: auto; aspect-ratio: 1108 / 382"></button>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-left: -14px">
 <button class="t" onClick="{{goShop}}" style="min-height: 44px; padding: 0 14px; border: 0; background: transparent; font: 600 17px Barlow, Arial, sans-serif; color: #1b1d1f; cursor: pointer">Shop parts</button>
 <button class="b" onClick="{{goCart}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 4px; font: 600 17px Barlow, Arial, sans-serif; cursor: pointer; box-sizing: border-box; min-height: 44px; padding: 0 18px; background: #1b1d1f; color: #ffffff">Cart ({{count}})</button>
@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <section style="background: #c4211c; color: #ffffff; overflow: hidden"><div style="max-width: 1240px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: clamp(42px, 6vw, 68px)">Turbochargers and diesel fuel injection</h1>
+<h1 style="font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; margin: 0; font-size: clamp(42px, 6vw, 68px)">Turbochargers and Diesel Fuel Injection</h1>
 <p style="margin: 0; font-size: 19px; max-width: 460px">For pickups, tractors and big rigs. We ship across the US, or you can pick up at the shop in Shreveport.</p>
 <div style="background: #ffffff; color: #1b1d1f; border-radius: 6px; padding: 20px; display: flex; flex-direction: column; gap: 10px; max-width: 480px; box-sizing: border-box">
 <label for="eng-home" style="font-weight: 600">What engine do you have?</label>
