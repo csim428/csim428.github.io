@@ -14,6 +14,33 @@ class DCLogic {
   const get = (scope, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
   const interp = (s, scope) => s.replace(RE, (m, p) => { const v = get(scope, p); return v == null ? '' : String(v); });
 
+  const fire = (e) => { const fn = e.currentTarget.__on && e.currentTarget.__on[e.type]; if (fn) fn(e); };
+  function listen(el, type, fn) { (el.__on = el.__on || {})[type] = fn; el.addEventListener(type, fire); }
+  function applyProps(el) {
+    for (const [n, v] of el.__props || []) {
+      if (n !== 'value') el[n] = !!v;
+      else { const s = v == null ? '' : String(v); if (el.value !== s) el.value = s; if (el.nodeName === 'SELECT' && el.selectedIndex < 0) el.selectedIndex = 0; }
+    }
+  }
+  // Make the live children of a match those of b, reusing elements that are already there.
+  function morph(a, b) {
+    const next = [...b.childNodes];
+    next.forEach((n, i) => {
+      const o = a.childNodes[i];
+      if (!o) { a.appendChild(n); return; }
+      if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || o.id !== n.id) { a.replaceChild(n, o); return; }
+      if (n.nodeType === 3) { if (o.nodeValue !== n.nodeValue) o.nodeValue = n.nodeValue; return; }
+      for (const at of [...o.attributes]) if (!n.hasAttribute(at.name) && !(o.nodeName === 'DETAILS' && at.name === 'open')) o.removeAttribute(at.name);
+      for (const at of n.attributes) if (o.getAttribute(at.name) !== at.value) o.setAttribute(at.name, at.value);
+      for (const t in o.__on || {}) o.removeEventListener(t, fire);
+      o.__on = n.__on;
+      for (const t in o.__on || {}) o.addEventListener(t, fire);
+      morph(o, n);
+      o.__props = n.__props; applyProps(o);
+    });
+    while (a.childNodes.length > next.length) a.lastChild.remove();
+  }
+
   function kids(node, scope, out) { for (const n of node.childNodes) build(n, scope, out); }
   function build(node, scope, out) {
     if (node.nodeType === 3) { out.appendChild(document.createTextNode(interp(node.nodeValue, scope))); return; }
@@ -37,20 +64,15 @@ class DCLogic {
       if (n.startsWith('hint-')) continue;
       if (n.startsWith('on')) {
         const fn = m && get(scope, m[1]);
-        if (typeof fn === 'function') el.addEventListener(n.slice(2), fn);
+        if (typeof fn === 'function') listen(el, n.slice(2), fn);
         continue;
       }
       if (m && PROPS.has(n)) { props.push([n, get(scope, m[1])]); continue; }
       el.setAttribute(n, interp(v, scope));
     }
     kids(node, scope, el);
-    for (const [n, v] of props) { if (n === 'value') el.value = v == null ? '' : v; else el[n] = !!v; }
+    el.__props = props; applyProps(el);
     out.appendChild(el);
-  }
-  function pathOf(el, root) {
-    const p = [];
-    while (el && el !== root) { const par = el.parentNode; if (!par) return null; p.unshift([...par.children].indexOf(el)); el = par; }
-    return el === root ? p : null;
   }
   window.mountDC = function (Cls) {
     const tpl = document.getElementById('tpl').content;
@@ -60,22 +82,10 @@ class DCLogic {
     c.__queue = () => { if (!pending) { pending = true; queueMicrotask(render); } };
     function render() {
       pending = false;
-      const ae = document.activeElement;
-      const fid = ae && ae !== document.body && root.contains(ae) ? ae.id : '';
-      const fpath = ae && root.contains(ae) && !fid ? pathOf(ae, root) : null;
-      const sel = ae && fid && typeof ae.selectionStart === 'number' ? [ae.selectionStart, ae.selectionEnd] : null;
-      const sx = window.scrollX, sy = window.scrollY;
       const frag = document.createDocumentFragment();
       const vals = c.renderVals();
       for (const n of tpl.childNodes) build(n, vals, frag);
-      root.replaceChildren(frag);
-      let f = fid ? document.getElementById(fid) : null;
-      if (!f && fpath) { f = root; for (const i of fpath) { f = f && f.children[i]; } }
-      if (f && f.focus) {
-        f.focus({ preventScroll: true });
-        if (sel && f.setSelectionRange) { try { f.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
-      }
-      window.scrollTo(sx, sy);
+      morph(root, frag);
     }
     render();
   };
