@@ -266,10 +266,12 @@ a:hover { color: var(--ink); }
   .strip .hide-sm { display: none; }
   .masthead .wrap { padding-top: 20px; padding-bottom: 14px; }
   .logo-btn img { width: 320px; }
-  .nav .wrap { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; min-height: 58px; }
-  .nav-link { padding: 0 12px; font-size: 15px; white-space: nowrap; }
-  .nav-link::after { left: 12px; right: 12px; }
-  .cart-btn { margin-left: auto; white-space: nowrap; }
+  .nav .wrap { flex-wrap: nowrap; justify-content: space-between; gap: 0; min-height: 58px; padding: 0 10px; }
+  .nav .hide-sm { display: none; }
+  .nav-link { padding: 0 9px; font-size: 14px; white-space: nowrap; }
+  .nav-link::after { left: 9px; right: 9px; }
+  .cart-btn { margin-left: 4px; padding: 0 12px; white-space: nowrap; }
+  .cart-btn .lbl { display: none; }
   .g4, .g6 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .filters { grid-template-columns: 1fr; }
   .trust .wrap { grid-template-columns: 1fr; gap: 14px; }

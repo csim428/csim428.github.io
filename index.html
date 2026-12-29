@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <template id="tpl">
@@ -18,10 +18,10 @@
 <header class="masthead"><div class="wrap"><button class="logo-btn" onClick="{{goHome}}"><img src="images/logo-dark.png" alt="The Turbo Shop, Inc. home"></button></div></header>
 <nav class="nav" aria-label="Main"><div class="wrap">
 <button class="nav-link {{navShop}}" onClick="{{goShop}}">Shop parts</button>
-<button class="nav-link" onClick="{{goVehicles}}">Vehicles</button>
+<button class="nav-link hide-sm" onClick="{{goVehicles}}">Vehicles</button>
 <button class="nav-link" onClick="{{goBrands}}">Brands</button>
 <button class="nav-link" onClick="{{goEngines}}">Engines</button>
-<button class="cart-btn" onClick="{{goCart}}" aria-label="Cart, {{count}} items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Cart <span class="count">{{count}}</span></button>
+<button class="cart-btn" onClick="{{goCart}}" aria-label="Cart, {{count}} items"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span class="lbl">Cart</span> <span class="count">{{count}}</span></button>
 </div></nav>
 
 <main>
