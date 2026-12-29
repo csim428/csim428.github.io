@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <template id="tpl">
@@ -122,7 +122,7 @@
 <label class="opt"><input id="get-ship" type="radio" name="get" checked="{{ship}}" onChange="{{setShip}}">Ship it to me, anywhere in the US</label>
 <label class="opt"><input id="get-pickup" type="radio" name="get" checked="{{pickup}}" onChange="{{setPickup}}">Pick it up at the shop in Shreveport</label>
 <sc-if value="{{pickup}}"><p class="opt-note">115 N Main St, Shreveport, LA 71107</p></sc-if></fieldset>
-<div class="srow"><span>Parts</span><span>{{sub}}</span></div><div class="srow"><span>Refundable core deposits</span><span>{{cores}}</span></div><div class="srow"><span>Shipping</span><span>{{shipT}}</span></div><div class="srow"><span>Tax</span><span>At checkout</span></div>
+<div class="srow"><span>Parts</span><span>{{sub}}</span></div><div class="srow"><span>Refundable core deposits</span><span>{{cores}}</span></div><div class="srow"><span>Shipping</span><span>{{shipT}}</span></div><div class="srow"><span>Tax</span><span>{{taxT}}</span></div>
 <div class="srow total"><span>{{totalLabel}}</span><span>{{total}}</span></div>
 <button class="btn btn-red btn-block" onClick="{{checkout}}">{{checkoutT}}</button>
 <p class="fine">{{fineT}}</p>
@@ -150,7 +150,6 @@
 <div class="pickup-card"><b>The Turbo Shop, Inc.</b><span>115 N Main St</span><span>Shreveport, LA 71107</span><a href="tel:+13189297141">(318) 929-7141</a></div>
 <p class="fine">Parts not picked up by {{holdUntil}} go back on the shelf. Call if you need more time.</p>
 <button class="btn btn-dark btn-block" onClick="{{goShop}}">Keep shopping</button>
-<p class="stopped">This is a mockup, so nothing was actually reserved.</p>
 </aside></div></div>
 </div></sc-if>
 </main>
@@ -170,6 +169,6 @@
 </template>
 <div id="app"></div>
 <script src="runtime.js?v=3"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

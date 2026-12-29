@@ -16,7 +16,6 @@
   --body: Barlow, 'Segoe UI', Arial, sans-serif;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
 img { display: block; max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }

@@ -44,7 +44,7 @@ const inCat = (p, c) => c === 'all' || p.type === c || (c === 'small' && (p.type
 // Pickup orders: true = pay in person at pickup, false = pay online first, then the shop holds the parts.
 const PAY_IN_PERSON = true;
 const PICKUP = PAY_IN_PERSON
-  ? { button: 'Hold for pickup', total: 'Due at pickup', fine: 'We hold your parts for 14 days. You pay in person when you pick up.', banner: 'Pay in person when you pick up.', step: 'Pay in person when you pick up. Bring your old part to get the core deposit back.', aside: 'Pay at pickup', due: 'Due at pickup' }
+  ? { button: 'Hold for pickup', total: 'Due at pickup', fine: 'We hold your parts for 14 days. You pay in person when you pick up.', banner: 'Pay in person when you pick up.', step: 'Pay in person when you pick up, then take your parts. Bring your old part to get the core deposit back.', aside: 'Pay at pickup', due: 'Due at pickup' }
   : { button: 'Pay and hold for pickup', total: 'Total', fine: 'You pay online now, and we hold your parts for 14 days.', banner: 'Paid online. Bring your hold number when you pick up.', step: 'Pick up your parts. Bring your old part to get the core deposit back.', aside: 'Paid online', due: 'Paid' };
 const RESET = { cat: 'all', brand: 'all', engine: 'all', cond: 'all', q: '' };
 
@@ -101,7 +101,7 @@ class Component extends DCLogic {
       ship: s.ship, pickup: !s.ship, shipT: s.ship ? 'At checkout' : 'None', setShip: () => this.setState({ ship: true }), setPickup: () => this.setState({ ship: false }),
       added: s.added, stopped: s.stopped,
       checkout: () => s.ship ? this.setState({ stopped: true }) : this.placeHold(),
-      checkoutT: s.ship ? 'Check out' : PICKUP.button, totalLabel: s.ship ? 'Total so far' : PICKUP.total, pk: PICKUP,
+      taxT: s.ship ? 'At checkout' : 'At the shop', checkoutT: s.ship ? 'Check out' : PICKUP.button, totalLabel: s.ship ? 'Total so far' : PICKUP.total, pk: PICKUP,
       fineT: s.ship ? 'Shipping is the actual cost, based on weight and distance. Shipped orders are paid online.' : PICKUP.fine,
       ...holdVals(s.hold, show)
     };
