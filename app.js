@@ -41,10 +41,22 @@ const photoOf = (p) => PHOTO[keyOf(p)];
 const usd = (n) => '$' + n.toLocaleString('en-US');
 const nParts = (n) => n + (n === 1 ? ' part' : ' parts');
 const inCat = (p, c) => c === 'all' || p.type === c || (c === 'small' && (p.type === 'kit' || p.type === 'act'));
+// Pickup orders: true = pay in person at pickup, false = pay online first, then the shop holds the parts.
+const PAY_IN_PERSON = true;
+const PICKUP = PAY_IN_PERSON
+  ? { button: 'Hold for pickup', total: 'Due at pickup', fine: 'We hold your parts for 14 days. You pay in person when you pick up.', banner: 'Pay in person when you pick up.', step: 'Pay in person when you pick up. Bring your old part to get the core deposit back.', aside: 'Pay at pickup', due: 'Due at pickup' }
+  : { button: 'Pay and hold for pickup', total: 'Total', fine: 'You pay online now, and we hold your parts for 14 days.', banner: 'Paid online. Bring your hold number when you pick up.', step: 'Pick up your parts. Bring your old part to get the core deposit back.', aside: 'Paid online', due: 'Paid' };
 const RESET = { cat: 'all', brand: 'all', engine: 'all', cond: 'all', q: '' };
 
+const holdVals = (h, show) => {
+  if (!h) return { holdLines: [], holdUntil: '', holdNo: '', holdSub: '$0', holdCores: '$0', holdTotal: '$0' };
+  const items = ITEMS.filter((p) => h.cart[p.id]);
+  const sum = (k) => items.reduce((t, p) => t + p[k] * h.cart[p.id], 0);
+  return { holdLines: items.map((p) => ({ ...show(p), n: h.cart[p.id], sum: usd(p.price * h.cart[p.id]) })), holdUntil: h.until, holdNo: h.no, holdSub: usd(sum('price')), holdCores: usd(sum('core')), holdTotal: usd(sum('price') + sum('core')) };
+};
+
 class Component extends DCLogic {
-  state = { screen: 'home', ...RESET, sort: 'pop', id: 't60', cart: {}, added: false, stopped: false, ship: true };
+  state = { screen: 'home', ...RESET, sort: 'pop', id: 't60', cart: {}, added: false, stopped: false, ship: true, hold: null };
   go(screen, more) { clearTimeout(this.timer); this.setState({ screen, added: false, stopped: false, ...more }); window.scrollTo(0, 0); }
   jump(id) {
     const to = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -52,6 +64,12 @@ class Component extends DCLogic {
   }
   qty(id, d) { this.setState((s) => { const cart = { ...s.cart }; const n = Math.min((cart[id] || 0) + d, ITEMS.find((p) => p.id === id).n); if (n > 0) cart[id] = n; else delete cart[id]; return { cart, stopped: false }; }); }
   add(id) { this.qty(id, 1); if (this.state.screen === 'cart') return; clearTimeout(this.timer); this.setState({ added: true }); this.timer = setTimeout(() => this.setState({ added: false }), 5000); }
+  placeHold() {
+    const s = this.state;
+    const until = new Date(Date.now() + 14 * 864e5).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const no = 'TS-' + String(Math.floor(1000 + Math.random() * 9000));
+    this.go('hold', { hold: { cart: { ...s.cart }, until, no }, cart: {} });
+  }
   renderVals() {
     const s = this.state;
     const show = (p) => ({ ...p, photo: photoOf(p), alt: 'Stand-in photo for ' + p.name, objFit: /turbo|inj2/.test(keyOf(p)) ? 'cover' : 'contain', priceT: usd(p.price), coreT: p.core ? '+ ' + usd(p.core) + ' core deposit' : 'No core deposit', stock: p.n ? p.n + ' in stock' : 'Out of stock', stockCls: p.n ? '' : 'out', out: !p.n, addT: p.n ? 'Add to cart' : 'Sold out', open: () => this.go('item', { id: p.id }), add: () => this.add(p.id) });
@@ -63,7 +81,7 @@ class Component extends DCLogic {
     const shopWith = (more) => () => this.go('shop', { ...RESET, ...more });
     const cats = CATS.map(([id, name]) => ({ name, on: s.cat === id, cls: s.cat === id ? 'on' : '', photo: PHOTO[id === 'small' ? 'kit' : id], countT: nParts(ITEMS.filter((p) => inCat(p, id)).length), pick: () => s.screen === 'shop' ? this.setState({ cat: id }) : this.go('shop', { ...RESET, cat: id }) }));
     return {
-      isHome: s.screen === 'home', isShop: s.screen === 'shop', isItem: s.screen === 'item', isCart: s.screen === 'cart', navShop: s.screen === 'shop' ? 'on' : '',
+      isHome: s.screen === 'home', isShop: s.screen === 'shop', isItem: s.screen === 'item', isCart: s.screen === 'cart', isHold: s.screen === 'hold', navShop: s.screen === 'shop' ? 'on' : '',
       goHome: () => this.go('home'), goShop: shopWith({}), goCart: () => this.go('cart'),
       goVehicles: () => this.jump('vehicles'), goBrands: () => this.jump('brands'), goEngines: () => this.jump('engines'),
       goFound: () => this.go('shop', { ...RESET, engine: s.engine }),
@@ -81,7 +99,11 @@ class Component extends DCLogic {
       empty: !inCart.length, hasItems: inCart.length > 0, count: inCart.reduce((t, p) => t + s.cart[p.id], 0),
       sub: usd(sum('price')), cores: usd(sum('core')), total: usd(sum('price') + sum('core')),
       ship: s.ship, pickup: !s.ship, shipT: s.ship ? 'At checkout' : 'None', setShip: () => this.setState({ ship: true }), setPickup: () => this.setState({ ship: false }),
-      added: s.added, stopped: s.stopped, checkout: () => this.setState({ stopped: true })
+      added: s.added, stopped: s.stopped,
+      checkout: () => s.ship ? this.setState({ stopped: true }) : this.placeHold(),
+      checkoutT: s.ship ? 'Check out' : PICKUP.button, totalLabel: s.ship ? 'Total so far' : PICKUP.total, pk: PICKUP,
+      fineT: s.ship ? 'Shipping is the actual cost, based on weight and distance. Shipped orders are paid online.' : PICKUP.fine,
+      ...holdVals(s.hold, show)
     };
   }
 }
