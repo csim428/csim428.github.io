@@ -31,7 +31,7 @@ const CATS = [['all','All parts'],['turbo','Turbochargers'],['inj','Fuel injecto
 const VEH = { jd: 'v-farm', ci: 'v-farm', d60: 'v-rig', isx: 'v-rig', c15: 'v-rig' };
 const FEATURED = ['t60', 'jd60', 'pjd', 'j59'];
 // Stand-in photos from Wikimedia Commons. Replace with the shop's own photos.
-const PHOTO = { turbo: 'images/turbo.jpg', turbo2: 'images/turbo2.jpg', inj: 'images/inj.jpg', inj2: 'images/inj2.jpg', pump: 'images/pump.jpg', pump2: 'images/pump2.jpg', pump3: 'images/pump3.jpg', kit: 'images/kit.jpg', truck: 'images/truck.jpg', farm: 'images/farm.jpg', rig: 'images/rig.jpg' };
+const PHOTO = { turbo: 'images/turbo2.jpg', turbo2: 'images/turbo2.jpg', inj: 'images/inj.jpg', inj2: 'images/inj2.jpg', pump: 'images/pump.jpg', pump2: 'images/pump2.jpg', pump3: 'images/pump3.jpg', kit: 'images/kit.jpg', truck: 'images/truck.jpg', farm: 'images/farm.jpg', rig: 'images/rig.jpg' };
 const keyOf = (p) => p.type === 'turbo' ? (VEH[p.eng] ? 'turbo2' : 'turbo') : p.type === 'inj' ? (p.eng === 'd60' ? 'inj2' : 'inj') : p.type === 'pump' ? (VEH[p.eng] ? 'pump2' : 'pump3') : p.type;
 const photoOf = (p) => PHOTO[keyOf(p)];
 const usd = (n) => '$' + n.toLocaleString('en-US');
